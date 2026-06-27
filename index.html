@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Raipur-Bhilai Clean Air Logistics Dashboard - Real-time monitoring and technical optimization of heavy vehicles to prevent industrial dust outflows.">
+    <title>Raipur-Bhilai Clean Air Logistics Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h2>EcoLogix</h2>
+                    <span>Raipur-Bhilai Corridor</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="menu-item active" id="btn-overview" onclick="switchTab('overview')">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    <span>Overview</span>
+                </button>
+                <button class="menu-item" id="btn-fleet" onclick="switchTab('fleet')">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon">
+                        <rect x="1" y="3" width="15" height="13" rx="2" ry="2" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                    <span>Fleet Compliance</span>
+                </button>
+                <button class="menu-item" id="btn-tech" onclick="switchTab('tech')">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>Materials &amp; Tech</span>
+                </button>
+                <button class="menu-item" id="btn-calculator" onclick="switchTab('calculator')">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                        <line x1="9" y1="22" x2="9" y2="16"/>
+                        <line x1="15" y1="22" x2="15" y2="16"/>
+                        <line x1="9" y1="16" x2="15" y2="16"/>
+                        <path d="M8 6h8M8 10h8M8 14h2M14 14h2"/>
+                    </svg>
+                    <span>Impact Calculator</span>
+                </button>
+            </nav>
+
+            <!-- Participant Quick Info -->
+            <div class="sidebar-info-card">
+                <h3>Target Cohort</h3>
+                <div class="info-metric-row">
+                    <div class="info-metric">
+                        <span class="info-metric-val">1,200</span>
+                        <span class="info-metric-lbl">Tippers</span>
+                    </div>
+                    <div class="info-metric">
+                        <span class="info-metric-val">48</span>
+                        <span class="info-metric-lbl">Transporters</span>
+                    </div>
+                </div>
+                <div class="info-metric-row" style="margin-top: 10px;">
+                    <div class="info-metric">
+                        <span class="info-metric-val">15</span>
+                        <span class="info-metric-lbl">Mines/Sites</span>
+                    </div>
+                    <div class="info-metric">
+                        <span class="info-metric-val">8</span>
+                        <span class="info-metric-lbl">Gates</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title-area">
+                    <h1>Raipur-Bhilai Clean Air Logistics Portal</h1>
+                    <p class="subtitle">Fugitive Dust Suppression &amp; Aerodynamic Sealing Optimization System</p>
+                </div>
+                <div class="header-status-area">
+                    <div class="status-clock" id="live-clock">16:29:35</div>
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span class="status-txt">System Telemetry Live</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Tab Content: Overview -->
+            <section id="tab-overview" class="tab-pane active">
+                <!-- Overview Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-lbl">Active Fleet Count</span>
+                            <div class="stat-icon-wrapper blue">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">1,200</div>
+                        <div class="stat-card-footer">
+                            <span class="trend positive">100%</span> of pilot participants monitored
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-lbl">Overall Sealing Compliance</span>
+                            <div class="stat-icon-wrapper green">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="val-overall-compliance">84.2%</div>
+                        <div class="stat-card-footer">
+                            <span class="trend positive" id="val-compliant-count">1,010</span> / 1,200 vehicles compliant
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-lbl">Dust Outflow Prevented</span>
+                            <div class="stat-icon-wrapper cyan">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="val-dust-prevented">14.8 <span class="unit">Tons/Day</span></div>
+                        <div class="stat-card-footer">
+                            Estimated PM10/PM2.5 prevented today
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-lbl">Average Corridor AQI</span>
+                            <div class="stat-icon-wrapper orange" id="corridor-aqi-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+                                    <path d="M8 12h.01M12 12h.01M16 12h.01" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="val-corridor-aqi">178</div>
+                        <div class="stat-card-footer">
+                            <span class="aqi-badge moderate" id="lbl-corridor-aqi-status">Moderate / Unhealthy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map and AQI Checkpoints Section -->
+                <div class="layout-row">
+                    <!-- High-Fidelity SVG Interactive Map -->
+                    <div class="card map-card">
+                        <div class="card-header">
+                            <h2>Raipur-Bhilai Corridor Monitoring Nodes</h2>
+                            <p class="card-subtitle">Real-time status of 8 RTO / Highway enforcement gantries</p>
+                        </div>
+                        <div class="map-container">
+                            <svg viewBox="0 0 800 450" class="corridor-svg-map" id="corridor-map">
+                                <!-- Background Grids / Decorative -->
+                                <defs>
+                                    <radialGradient id="glow-grad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15" />
+                                        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+                                <rect width="800" height="450" fill="none" />
+                                
+                                <!-- Decorative Grid lines -->
+                                <path d="M50 0v450M150 0v450M250 0v450M350 0v450M450 0v450M550 0v450M650 0v450M750 0v450" stroke="rgba(255,255,255,0.02)" stroke-width="1" />
+                                <path d="M0 50h800M0 150h800M0 250h800M0 350h800" stroke="rgba(255,255,255,0.02)" stroke-width="1" />
+
+                                <!-- Region outlines/labels -->
+                                <circle cx="200" cy="225" r="180" fill="url(#glow-grad)" />
+                                <circle cx="600" cy="225" r="180" fill="url(#glow-grad)" />
+                                
+                                <text x="120" y="80" fill="rgba(255,255,255,0.15)" font-size="28" font-family="Outfit" font-weight="700">DURG / BHILAI</text>
+                                <text x="540" y="80" fill="rgba(255,255,255,0.15)" font-size="28" font-family="Outfit" font-weight="700">RAIPUR DISTRICT</text>
+
+                                <!-- National Highway (NH-53) - Main Connector -->
+                                <path d="M50 260 L180 230 Q280 210 380 220 T620 250 L750 290" stroke="rgba(255,255,255,0.08)" stroke-width="16" stroke-linecap="round" fill="none" />
+                                <path d="M50 260 L180 230 Q280 210 380 220 T620 250 L750 290" stroke="#1e293b" stroke-width="10" stroke-linecap="round" fill="none" />
+                                <path d="M50 260 L180 230 Q280 210 380 220 T620 250 L750 290" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 6" fill="none" opacity="0.8" />
+                                
+                                <!-- Connecting Industrial Roads -->
+                                <!-- Rawabhata road -->
+                                <path d="M620 250 L640 100" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="none" />
+                                <!-- Mandhar road -->
+                                <path d="M620 250 L710 140" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="none" />
+                                <!-- Mandir Hasaud road -->
+                                <path d="M620 250 L680 380" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="none" />
+                                <!-- Jamul Cement / BSP roads -->
+                                <path d="M180 230 L120 150" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="none" />
+                                <path d="M180 230 L210 350" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="none" />
+
+                                <!-- Legend -->
+                                <text x="50" y="400" fill="#94a3b8" font-size="12" font-family="Inter">─── NH-53 Industrial Highway</text>
+                                <text x="50" y="420" fill="#94a3b8" font-size="12" font-family="Inter">─ ─ Sensor Gantry Nodes</text>
+
+                                <!-- Node 1: Bhilai Steel Plant (Loading) -->
+                                <circle cx="120" cy="150" r="10" fill="#3b82f6" opacity="0.3" class="map-node-pulse" />
+                                <circle cx="120" cy="150" r="6" fill="#3b82f6" />
+                                <text x="80" y="132" fill="#e2e8f0" font-size="11" font-family="Outfit" font-weight="600">Bhilai Steel Plant</text>
+
+                                <!-- Node 2: Jamul Cement (Loading) -->
+                                <circle cx="150" cy="110" r="6" fill="#3b82f6" />
+                                <text x="140" y="98" fill="#e2e8f0" font-size="11" font-family="Outfit" font-weight="600">Jamul Mines</text>
+
+                                <!-- Node 3: Rawabhata (Loading/Gate) -->
+                                <circle cx="640" cy="100" r="6" fill="#f59e0b" />
+                                <text x="652" y="104" fill="#e2e8f0" font-size="11" font-family="Outfit" font-weight="600">Rawabhata Ind.</text>
+
+                                <!-- Node 4: Mandhar Cement (Loading/Gate) -->
+                                <circle cx="710" cy="140" r="6" fill="#ef4444" />
+                                <text x="722" y="144" fill="#e2e8f0" font-size="11" font-family="Outfit" font-weight="600">Mandhar</text>
+
+                                <!-- Node 5: Mandir Hasaud (Coal Siding) -->
+                                <circle cx="680" cy="380" r="6" fill="#10b981" />
+                                <text x="692" y="384" fill="#e2e8f0" font-size="11" font-family="Outfit" font-weight="600">Mandir Hasaud</text>
+
+                                <!-- Highway Checkpoints (Gantries) -->
+                                <!-- 1. Power House Bhilai -->
+                                <g class="gantry-group" onclick="showCheckpointDetails('Power House Bhilai')">
+                                    <circle cx="180" cy="230" r="14" fill="#ef4444" opacity="0.2" class="pulse-node red" id="map-ph-pulse" />
+                                    <rect x="175" y="225" width="10" height="10" rx="2" fill="#ef4444" id="map-ph-rect" />
+                                    <text x="195" y="224" fill="#ef4444" font-size="12" font-family="Outfit" font-weight="700" id="map-ph-aqi">198</text>
+                                    <text x="195" y="238" fill="#94a3b8" font-size="10" font-family="Inter">Power House</text>
+                                </g>
+
+                                <!-- 2. Charoda -->
+                                <g class="gantry-group" onclick="showCheckpointDetails('Charoda')">
+                                    <circle cx="270" cy="215" r="14" fill="#f59e0b" opacity="0.2" class="pulse-node orange" id="map-ch-pulse" />
+                                    <rect x="265" y="210" width="10" height="10" rx="2" fill="#f59e0b" id="map-ch-rect" />
+                                    <text x="282" y="209" fill="#f59e0b" font-size="12" font-family="Outfit" font-weight="700" id="map-ch-aqi">160</text>
+                                    <text x="282" y="223" fill="#94a3b8" font-size="10" font-family="Inter">Charoda</text>
+                                </g>
+
+                                <!-- 3. Kumhari -->
+                                <g class="gantry-group" onclick="showCheckpointDetails('Kumhari')">
+                                    <circle cx="360" cy="217" r="14" fill="#f59e0b" opacity="0.2" class="pulse-node orange" id="map-ku-pulse" />
+                                    <rect x="355" y="212" width="10" height="10" rx="2" fill="#f59e0b" id="map-ku-rect" />
+                                    <text x="372" y="211" fill="#f59e0b" font-size="12" font-family="Outfit" font-weight="700" id="map-ku-aqi">165</text>
+                                    <text x="372" y="225" fill="#94a3b8" font-size="10" font-family="Inter">Kumhari Gate</text>
+                                </g>
+
+                                <!-- 4. Tatibandh -->
+                                <g class="gantry-group" onclick="showCheckpointDetails('Tatibandh')">
+                                    <circle cx="510" cy="235" r="14" fill="#ef4444" opacity="0.2" class="pulse-node red" id="map-ta-pulse" />
+                                    <rect x="505" y="230" width="10" height="10" rx="2" fill="#ef4444" id="map-ta-rect" />
+                                    <text x="522" y="229" fill="#ef4444" font-size="12" font-family="Outfit" font-weight="700" id="map-ta-aqi">182</text>
+                                    <text x="522" y="243" fill="#94a3b8" font-size="10" font-family="Inter">Tatibandh (CG-04)</text>
+                                </g>
+
+                                <!-- 5. Telibandha -->
+                                <g class="gantry-group" onclick="showCheckpointDetails('Telibandha')">
+                                    <circle cx="610" cy="250" r="14" fill="#f59e0b" opacity="0.2" class="pulse-node orange" id="map-te-pulse" />
+                                    <rect x="605" y="245" width="10" height="10" rx="2" fill="#f59e0b" id="map-te-rect" />
+                                    <text x="560" y="270" fill="#f59e0b" font-size="12" font-family="Outfit" font-weight="700" id="map-te-aqi">154</text>
+                                    <text x="560" y="284" fill="#94a3b8" font-size="10" font-family="Inter">Telibandha</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Live Checkpoints list -->
+                    <div class="card checkpoints-card">
+                        <div class="card-header">
+                            <h2>Checkpoint Telemetry</h2>
+                            <p class="card-subtitle">Active AQI readings and compliance at checkpoints</p>
+                        </div>
+                        <div class="checkpoint-list" id="checkpoint-telemetry-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lower Layout: Active Violations Ticker & Fleet Breakdown Chart -->
+                <div class="layout-row" style="margin-top: 20px;">
+                    <!-- Live Violation Feed -->
+                    <div class="card violations-card">
+                        <div class="card-header">
+                            <div class="title-with-badge">
+                                <h2>Real-time Violation Alerts</h2>
+                                <span class="badge red animate-flash">Live</span>
+                            </div>
+                            <p class="card-subtitle">Automatic RTO citations generated by checkpoint image sensors</p>
+                        </div>
+                        <div class="violations-feed" id="live-violations-ticker">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Industrial Material Breakdown -->
+                    <div class="card breakdown-card">
+                        <div class="card-header">
+                            <h2>Material Outflow Control</h2>
+                            <p class="card-subtitle">Effectiveness of suppression tech by bulk category</p>
+                        </div>
+                        <div class="breakdown-chart-container">
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="legend-dot coal"></span>Coal</span>
+                                <span class="legend-item"><span class="legend-dot ash"></span>Fly Ash</span>
+                                <span class="legend-item"><span class="legend-dot iron"></span>Iron Ore / Slag</span>
+                                <span class="legend-item"><span class="legend-dot sand"></span>Clinker / Sand</span>
+                            </div>
+                            <div class="bar-chart-custom">
+                                <div class="bar-group">
+                                    <span class="bar-label">Total Outflow (Uncontrolled)</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill coal" style="width: 40%"></div>
+                                        <div class="bar-fill ash" style="width: 30%"></div>
+                                        <div class="bar-fill iron" style="width: 20%"></div>
+                                        <div class="bar-fill sand" style="width: 10%"></div>
+                                    </div>
+                                    <span class="bar-val">100% (51.2 Tons)</span>
+                                </div>
+                                <div class="bar-group" style="margin-top: 25px;">
+                                    <span class="bar-label">Prevented (Today's Compliance)</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill-prev coal" style="width: 34.5%" title="Coal Prevented"></div>
+                                        <div class="bar-fill-prev ash" style="width: 24%" title="Fly Ash Prevented"></div>
+                                        <div class="bar-fill-prev iron" style="width: 17.5%" title="Iron Ore Prevented"></div>
+                                        <div class="bar-fill-prev sand" style="width: 8.2%" title="Sand Prevented"></div>
+                                    </div>
+                                    <span class="bar-val green-text" id="lbl-prevented-pct">84.2% (14.8 Tons)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: Fleet Compliance -->
+            <section id="tab-fleet" class="tab-pane">
+                <div class="card full-width-card">
+                    <div class="fleet-toolbar">
+                        <div class="search-area">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="search-icon">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="fleet-search" placeholder="Search by Vehicle No. (CG-04/CG-07) or Owner..." onkeyup="filterFleet()">
+                        </div>
+                        <div class="filter-group">
+                            <button class="filter-btn active" id="filter-all" onclick="filterFleetByStatus('all')">All</button>
+                            <button class="filter-btn text-green" id="filter-compliant" onclick="filterFleetByStatus('compliant')">Compliant (FRP + EPDM Sealed)</button>
+                            <button class="filter-btn text-orange" id="filter-warning" onclick="filterFleetByStatus('warning')">Partially Sealed (Cover Open)</button>
+                            <button class="filter-btn text-red" id="filter-violation" onclick="filterFleetByStatus('violation')">Leakage / Unsealed</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="fleet-table">
+                            <thead>
+                                <tr>
+                                    <th>Vehicle No.</th>
+                                    <th>Transporter / Owner</th>
+                                    <th>Cargo Material</th>
+                                    <th>FRP Cover Status</th>
+                                    <th>EPDM Gasket Sensor</th>
+                                    <th>Overall Status</th>
+                                    <th>Last Node Crossed</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fleet-table-body">
+                                <!-- Populated dynamically by JS (1200 rows capability with paging) -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Controls -->
+                    <div class="pagination-container">
+                        <div class="pagination-info" id="pagination-info-text">Showing 1-15 of 1200 vehicles</div>
+                        <div class="pagination-buttons">
+                            <button class="pag-btn" id="btn-prev-page" onclick="prevPage()">Previous</button>
+                            <button class="pag-btn" id="btn-next-page" onclick="nextPage()">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: Tech & Materials -->
+            <section id="tab-tech" class="tab-pane">
+                <div class="tech-grid">
+                    <div class="card tech-card">
+                        <div class="tech-image-container">
+                            <!-- SVG schematic illustrating FRP dual covers -->
+                            <svg viewBox="0 0 400 200" class="tech-schematic">
+                                <rect x="40" y="80" width="280" height="90" rx="5" fill="rgba(30, 41, 59, 0.8)" stroke="rgba(255,255,255,0.1)" stroke-width="2" />
+                                <circle cx="90" cy="180" r="18" fill="#0f172a" stroke="#3b82f6" stroke-width="3" />
+                                <circle cx="270" cy="180" r="18" fill="#0f172a" stroke="#3b82f6" stroke-width="3" />
+                                
+                                <!-- Dual-wing FRP cover -->
+                                <path d="M40 76 L180 65 L320 76" stroke="#10b981" stroke-width="6" stroke-linecap="round" fill="none" />
+                                <!-- Hydraulic actuators -->
+                                <line x1="80" y1="80" x2="110" y2="70" stroke="#3b82f6" stroke-width="3" />
+                                <line x1="280" y1="80" x2="250" y2="70" stroke="#3b82f6" stroke-width="3" />
+                                
+                                <text x="135" y="45" fill="#10b981" font-size="12" font-family="Outfit" font-weight="700">FRP Automated Cover (100% Sealed)</text>
+                                <text x="85" y="125" fill="#94a3b8" font-size="12" font-family="Inter">Bulk Dry Cargo (Coal/Ash)</text>
+                            </svg>
+                        </div>
+                        <div class="tech-details">
+                            <span class="tech-badge green-bg">Top Outflow Protection</span>
+                            <h2>FRP Retractable Hard-Top Cover</h2>
+                            <p>Automated dual-wing fiberglass reinforced polymer lids designed to replace standard tarpaulins. Driven by dual pneumatic/hydraulic actuators powered by the vehicle's engine compressor.</p>
+                            <ul>
+                                <li><strong>Material:</strong> 4.5mm High-Density FRP with composite core</li>
+                                <li><strong>Weight:</strong> Under 180kg (does not impact payload capacity)</li>
+                                <li><strong>Operational Time:</strong> Fully opens or seals in under 12 seconds</li>
+                                <li><strong>Aerosol Sealing:</strong> Tight tongue-in-groove center overlap prevents dry coal dust from flying out at high speeds.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card tech-card">
+                        <div class="tech-image-container">
+                            <!-- SVG schematic illustrating EPDM Tailgate Seals -->
+                            <svg viewBox="0 0 400 200" class="tech-schematic">
+                                <!-- Tailgate cross-section -->
+                                <rect x="120" y="40" width="160" height="120" rx="3" fill="rgba(30, 41, 59, 0.8)" stroke="rgba(255,255,255,0.1)" stroke-width="2" />
+                                <rect x="270" y="45" width="20" height="110" fill="#0f172a" stroke="#f97316" stroke-width="2" />
+                                
+                                <!-- EPDM rubber profile detail -->
+                                <circle cx="270" cy="100" r="12" fill="#ef4444" opacity="0.2" />
+                                <circle cx="270" cy="100" r="6" fill="#ef4444" />
+                                
+                                <!-- Eccentric clamp -->
+                                <path d="M290 80 L310 90 L290 100" stroke="#3b82f6" stroke-width="3" fill="none" />
+                                
+                                <text x="75" y="180" fill="#94a3b8" font-size="12" font-family="Inter">Rear Gate Wall</text>
+                                <text x="300" y="115" fill="#ef4444" font-size="12" font-family="Outfit" font-weight="700">EPDM D-Seal</text>
+                                <text x="145" y="80" fill="#e2e8f0" font-size="11" font-family="Inter">Internal Cargo Pressure</text>
+                            </svg>
+                        </div>
+                        <div class="tech-details">
+                            <span class="tech-badge red-bg">Bottom &amp; Side Leakage</span>
+                            <h2>EPDM Heavy-Duty Tailgate Gaskets</h2>
+                            <p>Premium grade Ethylene Propylene Diene Monomer rubber profiles installed around the tailgate perimeter, compressed by heavy-duty over-center mechanical lock clamps.</p>
+                            <ul>
+                                <li><strong>Material:</strong> Dual-durometer EPDM rubber with steel core insertion</li>
+                                <li><strong>Clamping system:</strong> Mechanical eccentric linkages providing 180 kg/cm² compression</li>
+                                <li><strong>Dust Sealing:</strong> Dynamic hollow D-bulb profile compresses by 40% to seal all micro-gaps</li>
+                                <li><strong>Durability:</strong> Resistant to corrosive coal-wash water, mineral abrasion, and UV degradation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card tech-card">
+                        <div class="tech-image-container">
+                            <!-- SVG schematic illustrating Aerodynamic Deflector -->
+                            <svg viewBox="0 0 400 200" class="tech-schematic">
+                                <!-- Aerodynamics -->
+                                <path d="M50 100 Q150 100 250 80 T380 90" stroke="rgba(59, 130, 246, 0.4)" stroke-dasharray="5 5" stroke-width="2" fill="none" />
+                                <path d="M50 120 Q150 120 250 110 T380 130" stroke="rgba(59, 130, 246, 0.4)" stroke-dasharray="5 5" stroke-width="2" fill="none" />
+                                
+                                <rect x="180" y="50" width="100" height="90" fill="rgba(30, 41, 59, 0.8)" stroke="rgba(255,255,255,0.1)" stroke-width="2" />
+                                
+                                <!-- Deflector profile -->
+                                <path d="M280 50 L295 40 L290 65" fill="#f59e0b" stroke="#f59e0b" stroke-width="2" />
+                                <path d="M280 140 L295 150 L290 125" fill="#f59e0b" stroke="#f59e0b" stroke-width="2" />
+                                
+                                <!-- Small eddies behind -->
+                                <circle cx="330" cy="60" r="5" fill="none" stroke="#ef4444" stroke-width="1" />
+                                <circle cx="350" cy="130" r="8" fill="none" stroke="#ef4444" stroke-width="1" />
+                                
+                                <text x="195" y="95" fill="#e2e8f0" font-size="12" font-family="Outfit" font-weight="600">Truck Bed</text>
+                                <text x="290" y="25" fill="#f59e0b" font-size="11" font-family="Outfit" font-weight="700">Vortex Generator</text>
+                                <text x="320" y="95" fill="#ef4444" font-size="10" font-family="Inter">Reduced Wake Zone</text>
+                            </svg>
+                        </div>
+                        <div class="tech-details">
+                            <span class="tech-badge orange-bg">Wake Turbulence Control</span>
+                            <h2>Aerodynamic Vortex Deflectors</h2>
+                            <p>Rear-mounted aerodynamic deflector vanes installed along the upper and side margins of the truck tailgate frame to disrupt wake pressure.</p>
+                            <ul>
+                                <li><strong>Physics:</strong> Guides clean high-velocity air down into the low-pressure pocket behind the tailgate.</li>
+                                <li><strong>Wake Reduction:</strong> Reduces the wake vacuum by up to 35%, preventing dust drawing.</li>
+                                <li><strong>Secondary Benefit:</strong> Cuts aerodynamic drag, yielding 2.1% fuel efficiency improvements.</li>
+                                <li><strong>Road Dust Prevention:</strong> Reduces localized tire-level vortex suction that lifts road dust.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card tech-card">
+                        <div class="tech-image-container">
+                            <!-- SVG schematic illustrating IoT sensors -->
+                            <svg viewBox="0 0 400 200" class="tech-schematic">
+                                <rect x="120" y="70" width="160" height="70" rx="4" fill="rgba(30, 41, 59, 0.8)" stroke="#3b82f6" stroke-width="2" />
+                                
+                                <!-- Antenna and RF waves -->
+                                <line x1="200" y1="70" x2="200" y2="40" stroke="#3b82f6" stroke-width="2" />
+                                <circle cx="200" cy="40" r="4" fill="#3b82f6" />
+                                <path d="M190 35 Q200 25 210 35" stroke="#3b82f6" fill="none" stroke-width="2" />
+                                <path d="M180 30 Q200 10 220 30" stroke="#3b82f6" fill="none" stroke-width="1.5" />
+                                
+                                <text x="145" y="100" fill="#3b82f6" font-size="14" font-family="Outfit" font-weight="700">LoRaWAN Node</text>
+                                <text x="140" y="122" fill="#10b981" font-size="11" font-family="Inter">GPS + Telemetry Unit</text>
+                            </svg>
+                        </div>
+                        <div class="tech-details">
+                            <span class="tech-badge blue-bg">IoT Telemetry &amp; Compliance</span>
+                            <h2>Intelligent Seal Verification Nodes</h2>
+                            <p>Active electronic monitoring nodes installed on each truck body, transmitting sealing status via LoRaWAN/Cellular networks to highway checkpoint receivers.</p>
+                            <ul>
+                                <li><strong>Proximity Switch:</strong> Heavy-duty magnetic sensor verifying FRP lid alignment.</li>
+                                <li><strong>Micro-Pressure Ribbon:</strong> Conductive sensor verifying EPDM tailgate compression.</li>
+                                <li><strong>RFID Passive Tag:</strong> Dual-frequency RFID windshield tag for high-speed gantry identification.</li>
+                                <li><strong>Alert mechanism:</strong> Instantly sends a citation message to RTO database if cover is open during movement above 15 km/h.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: Impact Calculator -->
+            <section id="tab-calculator" class="tab-pane">
+                <div class="layout-row">
+                    <!-- Calculator Settings Form -->
+                    <div class="card calc-settings-card">
+                        <div class="card-header">
+                            <h2>Environmental Optimizer Model</h2>
+                            <p class="card-subtitle">Adjust deployment and operational variables to simulate Raipur-Bhilai AQI impact</p>
+                        </div>
+                        <div class="calc-form">
+                            <!-- Slider 1: Adoption Rate -->
+                            <div class="slider-group">
+                                <div class="slider-labels">
+                                    <label for="slide-adoption">Technology Adoption Rate (Fleet %)</label>
+                                    <span class="slider-val-display"><span id="val-slide-adoption">84</span>%</span>
+                                </div>
+                                <input type="range" id="slide-adoption" min="0" max="100" value="84" class="range-slider" oninput="calculateImpact()">
+                                <p class="slider-desc">Percentage of the 1,200 dumpers fitted with FRP covers and EPDM gaskets.</p>
+                            </div>
+
+                            <!-- Slider 2: Average Fleet Speed -->
+                            <div class="slider-group">
+                                <div class="slider-labels">
+                                    <label for="slide-speed">Corridor Fleet Speed Limit (km/h)</label>
+                                    <span class="slider-val-display"><span id="val-slide-speed">45</span> km/h</span>
+                                </div>
+                                <input type="range" id="slide-speed" min="20" max="70" value="45" class="range-slider" oninput="calculateImpact()">
+                                <p class="slider-desc">Lowering the heavy truck speed reduces road dust re-suspension and aerodynamic blow-off.</p>
+                            </div>
+
+                            <!-- Slider 3: Wet Sprinkling Coverage -->
+                            <div class="slider-group">
+                                <div class="slider-labels">
+                                    <label for="slide-sprinkling">Haul Road Sprinkling (Chemical + Water)</label>
+                                    <span class="slider-val-display"><span id="val-slide-sprinkling">60</span>%</span>
+                                </div>
+                                <input type="range" id="slide-sprinkling" min="0" max="100" value="60" class="range-slider" oninput="calculateImpact()">
+                                <p class="slider-desc">Integrates physical road suppression (chemical binders) with truck sealing.</p>
+                            </div>
+
+                            <div class="calc-note">
+                                <h3>Simulation Parameters (Raipur-Bhilai Regional Airshed)</h3>
+                                <p>This model uses empirical coefficients from RTO registers and environmental monitoring in the Raipur-Bhilai tri-city airshed. Base heavy traffic count: 12,500 daily movements (1,200 tracked in pilot). Base fugitive emissions: 51.2 Tons PM10/PM2.5 daily outflow.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Results Card -->
+                    <div class="card calc-results-card">
+                        <div class="card-header">
+                            <h2>Projected Air Quality &amp; Economic Impact</h2>
+                            <p class="card-subtitle">Real-time simulation results based on parameters on the left</p>
+                        </div>
+                        <div class="calc-results-grid">
+                            <div class="calc-result-box">
+                                <span class="result-lbl">Fugitive Dust Prevented</span>
+                                <div class="result-val" id="calc-dust-saved">14.8 <span class="unit">Tons/Day</span></div>
+                                <p class="result-desc">Tonnage of fine coal/clinker/slag particulates prevented from entering the atmosphere.</p>
+                            </div>
+
+                            <div class="calc-result-box">
+                                <span class="result-lbl">Projected Corridor AQI Reduction</span>
+                                <div class="result-val green-text" id="calc-aqi-reduction">-27 <span class="unit">Points</span></div>
+                                <p class="result-desc">Reduction in PM10-weighted regional AQI index (current base: 205 without controls).</p>
+                            </div>
+
+                            <div class="calc-result-box">
+                                <span class="result-lbl">Weekly Fuel Cost Saved</span>
+                                <div class="result-val cyan-text" id="calc-fuel-saved">₹ 14,24,600</div>
+                                <p class="result-desc">Aerodynamic drag reduction (2.1%) saves average 0.08L of diesel per km across the fleet.</p>
+                            </div>
+
+                            <div class="calc-result-box">
+                                <span class="result-lbl">Monthly Non-Compliance Fines</span>
+                                <div class="result-val red-text" id="calc-fines-collected">₹ 9,60,000</div>
+                                <p class="result-desc">Fines generated by automated checkpoints (₹5,000 per cover violation).</p>
+                            </div>
+                        </div>
+
+                        <div class="aqi-projection-bar-container">
+                            <h3>Airshed AQI Status Projection</h3>
+                            <div class="aqi-bar">
+                                <div class="aqi-zone good" title="Good (0-50)">Good</div>
+                                <div class="aqi-zone satisfactory" title="Satisfactory (51-100)">Satisfactory</div>
+                                <div class="aqi-zone moderate" title="Moderate (101-200)">Moderate</div>
+                                <div class="aqi-zone poor" title="Poor (201-300)">Poor</div>
+                                <div class="aqi-zone very-poor" title="Very Poor (301-400)">Very Poor</div>
+                                
+                                <!-- Indicator pins -->
+                                <div class="aqi-pin original" style="left: 68.3%;" id="pin-base-aqi">
+                                    <span class="pin-lbl">Base (205)</span>
+                                </div>
+                                <div class="aqi-pin projected" style="left: 59.3%;" id="pin-proj-aqi">
+                                    <span class="pin-lbl">Projected (178)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Main Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
